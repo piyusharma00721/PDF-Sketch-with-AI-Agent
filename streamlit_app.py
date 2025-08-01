@@ -1,8 +1,22 @@
-
-# --- streamlit_app.py ---
 import streamlit as st
 import requests
-import os
+import os # Import os to access environment variables
+
+# ... (rest of your streamlit_app.py code) ...
+
+# Define the backend URL. It's best practice to use an environment variable
+# for this, so you can easily change it between development and deployment.
+# For local development, it might be "http://localhost:8000"
+# For deployment, it will be the public URL of your deployed backend.
+BACKEND_URL = os.getenv("BACKEND_SERVICE_URL", "http://localhost:8000")
+
+# ... (inside your file upload logic) ...
+
+# Replace the hardcoded localhost URL with the BACKEND_URL variable
+response = requests.post(
+    f"{BACKEND_URL}/upload-pdf", # Use f-string for easy URL construction
+    files={"file": open("temp_input.pdf", "rb")}
+)
 
 st.set_page_config(page_title="Transformer Sketch Generator")
 st.title("\U0001f4c4 Transformer Spec-to-Diagram Generator")
