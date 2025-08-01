@@ -1,0 +1,21 @@
+
+# --- requirements.txt ---
+# FastAPI server and PDF/SVG utilities
+fastapi
+uvicorn
+python-multipart
+PyMuPDF==1.22.0
+svgwrite
+
+# Optional LLM support if used later
+tqdm
+openai
+
+# For file handling and web interactions
+requests
+pydantic
+
+# For future: UI in Streamlit
+streamlit
+dotenv
+cairosvg

@@ -1,0 +1,105 @@
+<svg width="800" height="750" viewBox="0 0 800 750" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .component-line { stroke: black; stroke-width: 2; fill: none; }
+      .component-fill { stroke: black; stroke-width: 2; fill: lightgray; }
+      .text-label { font-family: 'Arial', sans-serif; font-size: 14px; fill: black; text-anchor: middle; }
+      .small-label { font-family: 'Arial', sans-serif; font-size: 12px; fill: black; text-anchor: middle; }
+      .bushing-fill { fill: #f0f0f0; stroke: black; stroke-width: 1; }
+      .bushing-top { fill: none; stroke: black; stroke-width: 2; }
+    </style>
+
+    <!-- Reusable HV Bushing component -->
+    <g id="hv-bushing-part">
+      <!-- Main insulator body (simplified as a rectangle with shed lines) -->
+      <rect x="-15" y="-60" width="30" height="60" class="bushing-fill"/>
+      <line x1="-20" y="-40" x2="20" y="-40" stroke="black" stroke-width="1"/>
+      <line x1="-20" y="-20" x2="20" y="-20" stroke="black" stroke-width="1"/>
+      <line x1="-20" y="0" x2="20" y="0" stroke="black" stroke-width="1"/> <!-- Base of insulator -->
+      <!-- Top terminal -->
+      <line x1="0" y="-60" x2="0" y="-80" class="bushing-top"/>
+    </g>
+  </defs>
+
+  <!-- Transformer Main Tank -->
+  <rect x="200" y="250" width="400" height="300" class="component-line"/>
+  <text x="400" y="565" class="text-label">Main Transformer Tank</text>
+
+  <!-- Radiators -->
+  <rect x="100" y="270" width="80" height="250" class="component-line"/>
+  <rect x="620" y="270" width="80" height="250" class="component-line"/>
+  <!-- Connecting pipes for radiators -->
+  <line x1="180" y1="270" x2="200" y2="270" class="component-line"/>
+  <line x1="180" y1="520" x2="200" y2="520" class="component-line"/>
+  <line x1="600" y1="270" x2="620" y2="270" class="component-line"/>
+  <line x1="600" y1="520" x2="620" y2="520" class="component-line"/>
+  <text x="140" y="535" class="text-label">Radiator</text>
+  <text x="660" y="535" class="text-label">Radiator</text>
+
+  <!-- Conservator Tank -->
+  <rect x="350" y="80" width="100" height="60" class="component-fill"/>
+  <text x="400" y="70" class="text-label">Conservator Tank</text>
+  <line x1="400" y1="140" x2="400" y2="250" class="component-line"/>
+
+  <!-- Buchholz Relay -->
+  <rect x="380" y="190" width="40" height="30" class="component-fill"/>
+  <text x="400" y="180" class="small-label">Buchholz Relay</text>
+
+  <!-- HV Bushings -->
+  <g transform="translate(270, 250)">
+    <use href="#hv-bushing-part"/>
+    <text x="0" y="-90" class="small-label">R</text>
+  </g>
+  <g transform="translate(370, 250)">
+    <use href="#hv-bushing-part"/>
+    <text x="0" y="-90" class="small-label">Y</text>
+  </g>
+  <g transform="translate(470, 250)">
+    <use href="#hv-bushing-part"/>
+    <text x="0" y="-90" class="small-label">B</text>
+  </g>
+  <text x="370" y="240" class="text-label">HV Bushings (33kV)</text>
+
+  <!-- LV Cable Box -->
+  <rect x="580" y="470" width="100" height="80" class="component-fill"/>
+  <text x="630" y="460" class="text-label">LV Cable Box</text>
+  <text x="630" y="510" class="small-label">(0.433kV)</text>
+  <!-- LV Terminals (simplified dots) -->
+  <circle cx="605" cy="510" r="3" fill="black"/>
+  <circle cx="625" cy="510" r="3" fill="black"/>
+  <circle cx="645" cy="510" r="3" fill="black"/>
+  <circle cx="665" cy="510" r="3" fill="black"/>
+
+  <!-- Silica Gel Breather -->
+  <line x1="450" y1="110" x2="520" y2="110" class="component-line"/>
+  <rect x="520" y="110" width="20" height="50" class="component-fill"/> <!-- Connector pipe -->
+  <circle cx="530" cy="190" r="30" class="component-fill"/>
+  <polygon points="530,160 515,220 545,220" class="component-fill"/> <!-- Cone base for gel -->
+  <text x="530" y="235" class="text-label">Silica Gel Breather</text>
+
+  <!-- Temperature Indicator -->
+  <circle cx="210" cy="380" r="20" class="component-fill"/>
+  <line x1="210" y1="380" x2="225" y2="365" stroke="red" stroke-width="2"/>
+  <text x="210" y="415" class="text-label">Temp. Indicator</text>
+
+  <!-- Earthing Terminals -->
+  <circle cx="250" cy="550" r="5" fill="black"/>
+  <circle cx="550" cy="550" r="5" fill="black"/>
+  <!-- Earth symbol -->
+  <line x1="250" y1="555" x2="250" y2="570" class="component-line"/>
+  <line x1="240" y1="565" x2="260" y2="565" class="component-line"/>
+  <line x1="245" y1="570" x2="255" y2="570" class="component-line"/>
+  <line x1="550" y1="555" x2="550" y2="570" class="component-line"/>
+  <line x1="540" y1="565" x2="560" y2="565" class="component-line"/>
+  <line x1="545" y1="570" x2="555" y2="570" class="component-line"/>
+  <text x="400" y="585" class="text-label">Earthing Terminals</text>
+
+  <!-- Transformer Specifications -->
+  <text x="400" y="620" class="text-label">Specifications:</text>
+  <text x="400" y="640" class="small-label">Rated Capacity: 630 kVA</text>
+  <text x="400" y="655" class="small-label">HV: 33kV Delta</text>
+  <text x="400" y="670" class="small-label">LV: 0.433kV Star</text>
+  <text x="400" y="685" class="small-label">Vector Group: Dyn1</text>
+  <text x="400" y="700" class="small-label">Cooling: ONAN</text>
+
+</svg>

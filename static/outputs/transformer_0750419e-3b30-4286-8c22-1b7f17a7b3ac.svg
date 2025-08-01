@@ -1,0 +1,248 @@
+<svg width="900" height="900" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline {
+        stroke: black;
+        stroke-width: 1.5;
+        fill: none;
+      }
+      .detail {
+        stroke: black;
+        stroke-width: 1;
+        fill: none;
+      }
+      .label-text {
+        font-family: sans-serif;
+        font-size: 10px;
+        fill: black;
+      }
+      .view-title {
+        font-family: sans-serif;
+        font-size: 14px;
+        font-weight: bold;
+        fill: black;
+      }
+      .component-number {
+        font-family: sans-serif;
+        font-size: 10px;
+        font-weight: bold;
+        fill: black;
+      }
+      .bom-text {
+        font-family: monospace;
+        font-size: 12px;
+        fill: black;
+      }
+    </style>
+  </defs>
+
+  <!-- Elevation View -->
+  <g transform="translate(100, 280)">
+    <text x="0" y="-10" class="view-title">Elevation View</text>
+
+    <!-- Main Tank -->
+    <rect x="0" y="0" width="200" height="250" class="outline"/>
+
+    <!-- 2. Cold Rolled Stainless Steel Radiators -->
+    <g id="radiators_elev">
+      <rect x="-40" y="25" width="40" height="200" class="outline"/>
+      <rect x="200" y="25" width="40" height="200" class="outline"/>
+      <!-- Fins -->
+      <line x1="-30" y1="25" x2="-30" y2="225" class="detail"/>
+      <line x1="-20" y1="25" x2="-20" y2="225" class="detail"/>
+      <line x1="-10" y1="25" x2="-10" y2="225" class="detail"/>
+      <line x1="0" y1="25" x2="0" y2="225" class="detail"/>
+
+      <line x1="210" y1="25" x2="210" y2="225" class="detail"/>
+      <line x1="220" y1="25" x2="220" y2="225" class="detail"/>
+      <line x1="230" y1="25" x2="230" y2="225" class="detail"/>
+      <line x1="240" y1="25" x2="240" y2="225" class="detail"/>
+      <text x="-45" y="120" class="component-number">2</text>
+      <line x1="-40" y1="120" x2="-5" y2="120" class="detail"/>
+    </g>
+
+    <!-- 1. Conservator Tank -->
+    <rect x="40" y="-90" width="120" height="30" class="outline"/>
+    <line x1="100" y="0" x2="100" y="-60" class="detail"/> <!-- Pipe to Buchholz -->
+    <text x="165" y="-75" class="component-number">1</text>
+    <line x1="160" y="-75" x2="140" y="-75" class="detail"/>
+
+    <!-- 7. Buchholz Relay -->
+    <rect x="90" y="-60" width="20" height="30" class="outline"/>
+    <line x1="100" y="-60" x2="100" y="-90" class="detail"/> <!-- Pipe to conservator -->
+    <text x="120" y="-45" class="component-number">7</text>
+    <line x1="115" y="-45" x2="110" y="-45" class="detail"/>
+
+    <!-- 3. High Voltage Bushings -->
+    <g id="hv_bushings_elev">
+      <rect x="40" y="-50" width="20" height="50" class="outline"/>
+      <rect x="90" y="-50" width="20" height="50" class="outline"/>
+      <rect x="140" y="-50" width="20" height="50" class="outline"/>
+      <text x="170" y="-20" class="component-number">3</text>
+      <line x1="165" y="-20" x2="150" y="-20" class="detail"/>
+    </g>
+
+    <!-- 10. LV Cable Box -->
+    <rect x="200" y="100" width="60" height="80" class="outline"/>
+    <text x="265" y="140" class="component-number">10</text>
+    <line x1="260" y="140" x2="230" y="140" class="detail"/>
+
+    <!-- 4. Low Voltage Terminals (within LV box) -->
+    <g id="lv_terminals_elev">
+      <rect x="210" y="110" width="10" height="15" class="detail" fill="black"/>
+      <rect x="225" y="110" width="10" height="15" class="detail" fill="black"/>
+      <rect x="240" y="110" width="10" height="15" class="detail" fill="black"/>
+      <rect x="225" y="140" width="10" height="15" class="detail" fill="black"/> <!-- Neutral terminal -->
+      <text x="265" y="115" class="component-number">4</text>
+      <line x1="260" y="115" x2="245" y="115" class="detail"/>
+    </g>
+
+    <!-- 8. Temperature Gauge -->
+    <circle cx="100" cy="100" r="10" class="outline" fill="white"/>
+    <line x1="100" y="90" x2="100" y="110" class="detail"/>
+    <line x1="90" y="100" x2="110" y="100" class="detail"/>
+    <text x="115" y="100" class="component-number">8</text>
+    <line x1="110" y="100" x2="105" y="100" class="detail"/>
+
+    <!-- 9. Name Plate -->
+    <rect x="70" y="200" width="60" height="25" class="outline"/>
+    <text x="75" y="215" class="label-text">630 kVA</text>
+    <text x="135" y="210" class="component-number">9</text>
+    <line x1="130" y="210" x2="100" y="210" class="detail"/>
+
+    <!-- 6. Oil Drain Plug -->
+    <circle cx="100" cy="250" r="5" class="outline" fill="black"/>
+    <line x1="100" y="250" x2="100" y="260" class="detail"/>
+    <line x1="95" y="260" x2="105" y="260" class="detail"/>
+    <text x="110" y="260" class="component-number">6</text>
+    <line x1="105" y="260" x2="100" y="250" class="detail"/>
+
+    <!-- 11. Earthing Terminal -->
+    <path d="M20 250 L20 260 L25 260 L25 250 Z M22 260 L22 265 M20 265 L24 265" class="outline"/>
+    <text x="10" y="270" class="component-number">11</text>
+    <line x1="15" y="265" x2="20" y="255" class="detail"/>
+
+  </g>
+
+  <!-- Side View -->
+  <g transform="translate(450, 280)">
+    <text x="0" y="-10" class="view-title">Side View</text>
+
+    <!-- Main Tank -->
+    <rect x="0" y="0" width="120" height="250" class="outline"/>
+
+    <!-- 2. Cold Rolled Stainless Steel Radiators (side profile) -->
+    <g id="radiators_side">
+      <rect x="120" y="25" width="40" height="200" class="outline"/>
+      <rect x="-40" y="25" width="40" height="200" class="outline"/>
+      <text x="165" y="120" class="component-number">2</text>
+      <line x1="160" y="120" x2="140" y="120" class="detail"/>
+    </g>
+
+    <!-- 1. Conservator Tank -->
+    <rect x="40" y="-90" width="40" height="30" class="outline"/>
+    <line x1="60" y="0" x2="60" y="-60" class="detail"/> <!-- Pipe to Buchholz -->
+    <text x="85" y="-75" class="component-number">1</text>
+    <line x1="80" y="-75" x2="70" y="-75" class="detail"/>
+
+    <!-- 7. Buchholz Relay -->
+    <rect x="50" y="-60" width="20" height="30" class="outline"/>
+    <line x1="60" y="-60" x2="60" y="-90" class="detail"/> <!-- Pipe to conservator -->
+    <text x="75" y="-45" class="component-number">7</text>
+    <line x1="70" y="-45" x2="65" y="-45" class="detail"/>
+
+    <!-- 5. Air Breather -->
+    <g id="air_breather_side">
+      <circle cx="60" cy="-105" r="8" class="outline"/>
+      <rect x="52" y="-115" width="16" height="10" class="outline"/>
+      <text x="70" y="-105" class="component-number">5</text>
+      <line x1="65" y="-105" x2="60" y="-110" class="detail"/>
+    </g>
+
+    <!-- 10. LV Cable Box -->
+    <rect x="120" y="100" width="40" height="80" class="outline"/>
+    <text x="165" y="140" class="component-number">10</text>
+    <line x1="160" y="140" x2="140" y="140" class="detail"/>
+
+    <!-- 6. Oil Drain Plug -->
+    <circle cx="60" cy="250" r="5" class="outline" fill="black"/>
+    <line x1="60" y="250" x2="60" y="260" class="detail"/>
+    <line x1="55" y="260" x2="65" y="260" class="detail"/>
+    <text x="70" y="260" class="component-number">6</text>
+    <line x1="65" y="260" x2="60" y="250" class="detail"/>
+
+    <!-- 11. Earthing Terminal -->
+    <path d="M100 250 L100 260 L105 260 L105 250 Z M102 260 L102 265 M100 265 L104 265" class="outline"/>
+    <text x="90" y="270" class="component-number">11</text>
+    <line x1="95" y="265" x2="100" y="255" class="detail"/>
+
+  </g>
+
+  <!-- Plan View -->
+  <g transform="translate(100, 50)">
+    <text x="0" y="-10" class="view-title">Plan View</text>
+
+    <!-- Main Tank -->
+    <rect x="0" y="50" width="200" height="120" class="outline"/>
+
+    <!-- 2. Cold Rolled Stainless Steel Radiators -->
+    <g id="radiators_plan">
+      <rect x="-40" y="50" width="40" height="120" class="outline"/>
+      <rect x="200" y="50" width="40" height="120" class="outline"/>
+      <text x="-45" y="110" class="component-number">2</text>
+      <line x1="-40" y1="110" x2="-5" y2="110" class="detail"/>
+    </g>
+
+    <!-- 1. Conservator Tank -->
+    <rect x="40" y="0" width="120" height="40" class="outline"/>
+    <text x="165" y="20" class="component-number">1</text>
+    <line x1="160" y="20" x2="140" y="20" class="detail"/>
+
+    <!-- 3. High Voltage Bushings -->
+    <g id="hv_bushings_plan">
+      <circle cx="50" cy="70" r="10" class="outline" fill="white"/>
+      <circle cx="100" cy="70" r="10" class="outline" fill="white"/>
+      <circle cx="150" cy="70" r="10" class="outline" fill="white"/>
+      <text x="170" y="70" class="component-number">3</text>
+      <line x1="165" y="70" x2="155" y="70" class="detail"/>
+    </g>
+
+    <!-- 10. LV Cable Box -->
+    <rect x="200" y="90" width="60" height="40" class="outline"/>
+    <text x="265" y="110" class="component-number">10</text>
+    <line x1="260" y="110" x2="230" y="110" class="detail"/>
+
+    <!-- 12. Busbars (inside LV box) -->
+    <g id="busbars_plan">
+      <line x1="210" y1="100" x2="250" y2="100" class="detail"/>
+      <line x1="210" y1="110" x2="250" y2="110" class="detail"/>
+      <line x1="210" y1="120" x2="250" y2="120" class="detail"/>
+      <text x="265" y="125" class="component-number">12</text>
+      <line x1="260" y="125" x2="245" y="125" class="detail"/>
+    </g>
+
+    <!-- 5. Air Breather (on conservator) -->
+    <circle cx="100" cy="20" r="8" class="outline" fill="white"/>
+    <line x1="100" y="20" x2="100" y="30" class="detail"/>
+    <text x="110" y="10" class="component-number">5</text>
+    <line x1="105" y="15" x2="100" y="20" class="detail"/>
+  </g>
+
+  <!-- Bill of Materials -->
+  <g transform="translate(100, 600)">
+    <text x="0" y="0" class="view-title">Bill of Materials</text>
+    <text x="0" y="25" class="bom-text"> 1. Conservator Tank</text>
+    <text x="0" y="40" class="bom-text"> 2. Cold Rolled Stainless Steel Radiators</text>
+    <text x="0" y="55" class="bom-text"> 3. High Voltage Bushings</text>
+    <text x="0" y="70" class="bom-text"> 4. Low Voltage Terminals</text>
+    <text x="0" y="85" class="bom-text"> 5. Air Breather (Silica Gel Type)</text>
+    <text x="0" y="100" class="bom-text"> 6. Oil Drain Plug</text>
+    <text x="0" y="115" class="bom-text"> 7. Buchholz Relay</text>
+    <text x="0" y="130" class="bom-text"> 8. Temperature Gauge</text>
+    <text x="0" y="145" class="bom-text"> 9. Name Plate</text>
+    <text x="0" y="160" class="bom-text">10. LV Cable Box</text>
+    <text x="0" y="175" class="bom-text">11. Earthing Terminal</text>
+    <text x="0" y="190" class="bom-text">12. Busbars</text>
+  </g>
+
+</svg>

@@ -1,0 +1,118 @@
+<svg width="800" height="900" viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="14">
+  <defs>
+    <style>
+      .tank { fill: #4a4a4a; stroke: #333; stroke-width: 2; }
+      .radiator { fill: #6a6a6a; stroke: #555; stroke-width: 1.5; }
+      .radiator-fins { fill: #7a7a7a; } /* for the inner area of radiators */
+      .pipe { fill: none; stroke: #555; stroke-width: 3; }
+      .conservator { fill: #7a7a7a; stroke: #666; stroke-width: 1.5; }
+      .bushing-base { fill: #888; stroke: #666; stroke-width: 1; }
+      .bushing-porcelain { fill: #f0f0f0; stroke: #bbb; stroke-width: 1; }
+      .cable-box { fill: #6a6a6a; stroke: #555; stroke-width: 1.5; }
+      .label { fill: #000; font-weight: bold; }
+      .detail-text { fill: #333; font-size: 16px; }
+      .gauge { fill: #ccc; stroke: #555; stroke-width: 1; }
+      .earthing { fill: #555; stroke: #333; stroke-width: 1; }
+      .buchholz-body { fill: #a0a0a0; stroke: #777; stroke-width: 1.5; }
+      .breather-body { fill: #add8e6; stroke: #87ceeb; stroke-width: 1.5; }
+      .breather-silica { fill: #87ceeb; } /* Silica gel blue */
+    </style>
+  </defs>
+
+  <!-- Transformer Tank (Main Body) -->
+  <rect x="200" y="250" width="400" height="400" rx="10" ry="10" class="tank" />
+  <text x="400" y="620" text-anchor="middle" class="label">Main Tank</text>
+
+  <!-- Radiators (Left) -->
+  <rect x="100" y="300" width="80" height="250" rx="5" ry="5" class="radiator" />
+  <rect x="110" y="310" width="60" height="230" rx="3" ry="3" class="radiator-fins" />
+  <!-- Pipes connecting radiator to tank -->
+  <path d="M 180 320 H 200 M 180 530 H 200" class="pipe" />
+  <path d="M 140 300 V 550" class="pipe"/> <!-- Main vertical pipe of radiator group -->
+  <text x="140" y="275" text-anchor="middle" class="label">Radiator Banks</text>
+
+  <!-- Radiators (Right) -->
+  <rect x="620" y="300" width="80" height="250" rx="5" ry="5" class="radiator" />
+  <rect x="630" y="310" width="60" height="230" rx="3" ry="3" class="radiator-fins" />
+  <!-- Pipes connecting radiator to tank -->
+  <path d="M 600 320 H 620 M 600 530 H 620" class="pipe" />
+  <path d="M 660 300 V 550" class="pipe"/> <!-- Main vertical pipe of radiator group -->
+  <text x="660" y="275" text-anchor="middle" class="label">Radiator Banks</text>
+
+  <!-- Conservator Tank -->
+  <rect x="250" y="100" width="300" height="60" rx="5" ry="5" class="conservator" />
+  <text x="400" y="185" text-anchor="middle" class="label">Conservator Tank</text>
+
+  <!-- Buchholz Relay -->
+  <rect x="385" y="190" width="30" height="30" rx="5" ry="5" class="buchholz-body" />
+  <text x="400" y="205" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#000">BR</text>
+  <text x="400" y="235" text-anchor="middle" class="label">Buchholz Relay</text>
+  <!-- Pipes for Buchholz Relay -->
+  <path d="M 400 160 V 190" class="pipe" /> <!-- From conservator to Buchholz -->
+  <path d="M 400 220 V 250" class="pipe" /> <!-- From Buchholz to Tank -->
+
+  <!-- Silica Gel Breather -->
+  <rect x="520" y="220" width="60" height="80" rx="5" ry="5" class="breather-body" />
+  <rect x="525" y="225" width="50" height="50" rx="3" ry="3" class="breather-silica" />
+  <text x="550" y="315" text-anchor="middle" class="label">Silica Gel Breather</text>
+  <!-- Pipe for Breather -->
+  <path d="M 550 160 V 220" class="pipe" />
+
+  <!-- HV Bushings -->
+  <text x="310" y="70" text-anchor="middle" class="label">HV Bushings (33kV)</text>
+  <!-- Bushing 1 -->
+  <rect x="230" y="210" width="20" height="40" class="bushing-base" />
+  <path d="M 240 210 L 230 140 L 250 140 L 240 210 Z" class="bushing-porcelain" stroke-linejoin="round" />
+  <path d="M 235 140 L 230 110 L 250 110 L 245 140 Z" class="bushing-porcelain" stroke-linejoin="round" />
+  <circle cx="240" cy="110" r="5" fill="#888" stroke="#666" stroke-width="1" />
+  <text x="240" y="90" text-anchor="middle" font-size="12" class="label">HV-A</text>
+
+  <!-- Bushing 2 -->
+  <rect x="300" y="210" width="20" height="40" class="bushing-base" />
+  <path d="M 310 210 L 300 140 L 320 140 L 310 210 Z" class="bushing-porcelain" stroke-linejoin="round" />
+  <path d="M 305 140 L 300 110 L 320 110 L 315 140 Z" class="bushing-porcelain" stroke-linejoin="round" />
+  <circle cx="310" cy="110" r="5" fill="#888" stroke="#666" stroke-width="1" />
+  <text x="310" y="90" text-anchor="middle" font-size="12" class="label">HV-B</text>
+
+  <!-- Bushing 3 -->
+  <rect x="370" y="210" width="20" height="40" class="bushing-base" />
+  <path d="M 380 210 L 370 140 L 390 140 L 380 210 Z" class="bushing-porcelain" stroke-linejoin="round" />
+  <path d="M 375 140 L 370 110 L 390 110 L 385 140 Z" class="bushing-porcelain" stroke-linejoin="round" />
+  <circle cx="380" cy="110" r="5" fill="#888" stroke="#666" stroke-width="1" />
+  <text x="380" y="90" text-anchor="middle" font-size="12" class="label">HV-C</text>
+
+  <!-- LV Cable Box -->
+  <rect x="450" y="650" width="150" height="100" rx="5" ry="5" class="cable-box" />
+  <text x="525" y="770" text-anchor="middle" class="label">LV Cable Box (0.433kV)</text>
+  <!-- Connection point for LV cable box -->
+  <rect x="510" y="640" width="30" height="10" fill="#555" />
+
+  <!-- Temperature Indicator -->
+  <circle cx="300" cy="550" r="25" class="gauge" />
+  <line x1="300" y1="550" x2="315" y2="535" stroke="#555" stroke-width="2" />
+  <circle cx="300" cy="550" r="3" fill="#555" />
+  <text x="300" y="590" text-anchor="middle" class="label">Temp Indicator</text>
+
+  <!-- Earthing Terminals -->
+  <rect x="250" y="660" width="30" height="20" class="earthing" />
+  <rect x="350" y="660" width="30" height="20" class="earthing" />
+  <text x="315" y="700" text-anchor="middle" class="label">Earthing Terminals</text>
+  <!-- Earthing symbol for first terminal -->
+  <line x1="265" y1="680" x2="265" y2="695" stroke="#000" stroke-width="2" />
+  <line x1="260" y1="695" x2="270" y2="695" stroke="#000" stroke-width="2" />
+  <line x1="262" y1="699" x2="268" y2="699" stroke="#000" stroke-width="2" />
+  <!-- Earthing symbol for second terminal -->
+  <line x1="365" y1="680" x2="365" y2="695" stroke="#000" stroke-width="2" />
+  <line x1="360" y1="695" x2="370" y2="695" stroke="#000" stroke-width="2" />
+  <line x1="362" y1="699" x2="368" y2="699" stroke="#000" stroke-width="2" />
+
+  <!-- Main Transformer Title -->
+  <text x="400" y="40" text-anchor="middle" font-size="20" font-weight="bold" fill="#000">Oil-Cooled Outdoor Transformer</text>
+
+  <!-- Specifications -->
+  <text x="400" y="820" text-anchor="middle" class="detail-text">Rated Capacity: 630 kVA</text>
+  <text x="400" y="845" text-anchor="middle" class="detail-text">HV: 33kV Delta-connected</text>
+  <text x="400" y="870" text-anchor="middle" class="detail-text">LV: 0.433kV Star-connected</text>
+  <text x="400" y="895" text-anchor="middle" class="detail-text">Vector Group: Dyn1 | Cooling: ONAN</text>
+
+</svg>

@@ -1,0 +1,312 @@
+```xml
+<svg width="1500" height="1200" viewBox="0 0 1500 1200" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="12">
+    <style>
+        /* General styles for drawing elements */
+        .outline { fill: none; stroke: black; stroke-width: 1.5; }
+        .fill-light-blue { fill: #E0FFFF; } /* Light cyan for oil components */
+        .fill-light-gray { fill: #DCDCDC; } /* Light gray for metal components */
+        .fill-dark-gray { fill: #A9A9A9; } /* Darker gray for other components */
+        .fill-white { fill: white; }
+        .fill-gold { fill: gold; }
+        .fill-green { fill: green; }
+
+        /* Text styles */
+        .label { font-size: 13px; font-weight: bold; }
+        .indicator-circle { fill: white; stroke: black; stroke-width: 1; }
+        .indicator-text { font-size: 10px; text-anchor: middle; dominant-baseline: central; }
+        .view-title { font-size: 16px; font-weight: bold; text-decoration: underline; }
+        .bom-title { font-size: 16px; font-weight: bold; }
+        .bom-item { font-size: 12px; }
+        .spec-item { font-size: 12px; }
+        .spec-title { font-size: 12px; font-weight: bold; }
+    </style>
+
+    <!-- Component Numbering Key (for reference during drawing, matches BOM) -->
+    <!-- 1: Transformer Main Tank -->
+    <!-- 2: Conservator Tank -->
+    <!-- 3: Buchholz Relay -->
+    <!-- 4: Radiators -->
+    <!-- 5: Silica Gel Breather -->
+    <!-- 6: High Voltage Bushings -->
+    <!-- 7: Low Voltage Cable Box -->
+    <!-- 8: Temperature Indicator -->
+    <!-- 9: Earthing Terminals -->
+    <!-- 10: Oil Level Indicator -->
+    <!-- 11: Pressure Relief Device -->
+    <!-- 12: Oil Drain Valve -->
+    <!-- 13: Lifting Lugs -->
+    <!-- 14: Wheels -->
+
+    <!-- Elevation View (Front View) -->
+    <g transform="translate(80, 50)">
+        <text x="140" y="-20" class="view-title" text-anchor="middle">Elevation View (Front)</text>
+
+        <!-- 1. Main Transformer Tank -->
+        <rect x="0" y="0" width="280" height="280" class="outline" fill="#F0F8FF"/>
+        <text x="140" y="140" class="label" text-anchor="middle">TRANSFORMER TANK</text>
+        <circle cx="140" cy="110" r="9" class="indicator-circle"/><text x="140" y="110" class="indicator-text">1</text>
+
+        <!-- 4. Radiators (2 banks visible from front) -->
+        <rect x="-40" y="20" width="30" height="200" class="outline" class="fill-light-gray"/>
+        <rect x="290" y="20" width="30" height="200" class="outline" class="fill-light-gray"/>
+        <!-- Connection pipes -->
+        <line x1="290" y1="20" x2="280" y2="20" class="outline"/>
+        <line x1="290" y1="220" x2="280" y2="220" class="outline"/>
+        <line x1="-40" y1="20" x2="0" y2="20" class="outline"/>
+        <line x1="-40" y1="220" x2="0" y2="220" class="outline"/>
+        <text x="-5" y="120" class="label" transform="rotate(-90 -5 120)">RADIATOR</text>
+        <circle cx="-5" cy="140" r="9" class="indicator-circle"/><text x="-5" y="140" class="indicator-text">4</text>
+
+        <!-- 2. Conservator Tank -->
+        <rect x="90" y="-120" width="100" height="40" rx="10" ry="10" class="outline" class="fill-light-blue"/>
+        <text x="140" y="-140" class="label" text-anchor="middle">CONSERVATOR TANK</text>
+        <circle cx="140" cy="-155" r="9" class="indicator-circle"/><text x="140" y="-155" class="indicator-text">2</text>
+        <!-- Pipe from main tank to conservator -->
+        <rect x="135" y="-80" width="10" height="80" class="outline" class="fill-light-blue"/>
+
+        <!-- 3. Buchholz Relay -->
+        <circle cx="140" cy="-80" r="15" class="outline" class="fill-dark-gray"/>
+        <text x="140" y="-60" class="label" text-anchor="middle">BUCHHOLZ RELAY</text>
+        <circle cx="140" cy="-35" r="9" class="indicator-circle"/><text x="140" y="-35" class="indicator-text">3</text>
+
+        <!-- 5. Silica Gel Breather -->
+        <rect x="180" y="-60" width="20" height="40" class="outline" fill="#B0E0E6"/>
+        <circle cx="190" cy="-20" r="10" class="outline" class="fill-light-blue"/> <!-- oil cup -->
+        <line x1="180" y1="-80" x2="180" y2="-60" class="outline"/>
+        <line x1="180" y1="-80" x2="140" y2="-80" class="outline"/>
+        <text x="190" y="-100" class="label" text-anchor="middle">SILICA GEL BREATHER</text>
+        <circle cx="190" cy="-115" r="9" class="indicator-circle"/><text x="190" y="-115" class="indicator-text">5</text>
+
+        <!-- 6. HV Bushings (3 units) -->
+        <g transform="translate(40, -10)">
+            <rect x="0" y="0" width="20" height="60" rx="5" ry="5" class="outline" class="fill-white"/>
+            <circle cx="10" cy="0" r="10" class="outline" class="fill-white"/>
+            <path d="M10 0 L10 -20" class="outline"/>
+            <text x="10" y="-30" class="label" text-anchor="middle">A</text>
+        </g>
+        <g transform="translate(130, -10)">
+            <rect x="0" y="0" width="20" height="60" rx="5" ry="5" class="outline" class="fill-white"/>
+            <circle cx="10" cy="0" r="10" class="outline" class="fill-white"/>
+            <path d="M10 0 L10 -20" class="outline"/>
+            <text x="10" y="-30" class="label" text-anchor="middle">B</text>
+        </g>
+        <g transform="translate(220, -10)">
+            <rect x="0" y="0" width="20" height="60" rx="5" ry="5" class="outline" class="fill-white"/>
+            <circle cx="10" cy="0" r="10" class="outline" class="fill-white"/>
+            <path d="M10 0 L10 -20" class="outline"/>
+            <text x="10" y="-30" class="label" text-anchor="middle">C</text>
+        </g>
+        <text x="140" y="-70" class="label" text-anchor="middle">HV BUSHINGS</text>
+        <circle cx="140" cy="-90" r="9" class="indicator-circle"/><text x="140" y="-90" class="indicator-text">6</text>
+
+
+        <!-- 7. LV Cable Box -->
+        <rect x="180" y="220" width="80" height="60" rx="5" ry="5" class="outline" class="fill-light-gray"/>
+        <line x1="180" y1="250" x2="200" y2="250" class="outline"/>
+        <line x1="260" y1="250" x2="280" y2="250" class="outline"/>
+        <text x="220" y="250" class="label" text-anchor="middle">LV CABLE BOX</text>
+        <circle cx="220" cy="270" r="9" class="indicator-circle"/><text x="220" y="270" class="indicator-text">7</text>
+
+        <!-- 8. Temperature Indicator -->
+        <circle cx="30" cy="60" r="12" class="outline" class="fill-white"/>
+        <text x="30" y="60" class="indicator-text">T</text>
+        <text x="30" y="85" class="label" text-anchor="middle">TEMP IND.</text>
+        <circle cx="30" cy="100" r="9" class="indicator-circle"/><text x="30" y="100" class="indicator-text">8</text>
+
+        <!-- 9. Earthing Terminals -->
+        <circle cx="30" cy="260" r="8" class="outline" class="fill-gold"/>
+        <line x1="30" y1="268" x2="30" y2="280" class="outline"/>
+        <line x1="20" y1="280" x2="40" y2="280" class="outline"/>
+        <line x1="22" y1="285" x2="38" y2="285" class="outline"/>
+        <text x="30" y="300" class="label" text-anchor="middle">EARTHING</text>
+        <circle cx="30" cy="315" r="9" class="indicator-circle"/><text x="30" y="315" class="indicator-text">9</text>
+
+        <!-- 10. Oil Level Indicator (on conservator) -->
+        <rect x="100" y="-110" width="10" height="20" class="outline" class="fill-green"/>
+        <text x="115" y="-100" class="label" text-anchor="start">OIL LEVEL</text>
+        <circle cx="115" cy="-90" r="9" class="indicator-circle"/><text x="115" y="-90" class="indicator-text">10</text>
+
+        <!-- 12. Oil Drain Valve -->
+        <rect x="10" y="270" width="20" height="10" rx="3" ry="3" class="outline" class="fill-dark-gray"/>
+        <text x="10" y="285" class="label" text-anchor="start">DRAIN</text>
+        <circle cx="10" cy="300" r="9" class="indicator-circle"/><text x="10" y="300" class="indicator-text">12</text>
+
+        <!-- 13. Lifting Lugs -->
+        <polygon points="10,-10 0,-20 20,-20 10,-10" class="outline" class="fill-light-gray"/>
+        <polygon points="270,-10 260,-20 280,-20 270,-10" class="outline" class="fill-light-gray"/>
+        <text x="140" y="-30" class="label" text-anchor="middle">LIFTING LUGS</text>
+        <circle cx="140" cy="-5" r="9" class="indicator-circle"/><text x="140" y="-5" class="indicator-text">13</text>
+
+        <!-- 14. Wheels -->
+        <circle cx="70" cy="285" r="15" class="outline" fill="#555"/>
+        <circle cx="210" cy="285" r="15" class="outline" fill="#555"/>
+        <line x1="55" y1="285" x2="225" y2="285" class="outline"/>
+        <text x="140" y="315" class="label" text-anchor="middle">WHEELS</text>
+        <circle cx="140" cy="330" r="9" class="indicator-circle"/><text x="140" y="330" class="indicator-text">14</text>
+
+    </g>
+
+    <!-- Side View -->
+    <g transform="translate(500, 50)">
+        <text x="90" y="-20" class="view-title" text-anchor="middle">Side View</text>
+
+        <!-- 1. Main Transformer Tank -->
+        <rect x="0" y="0" width="150" height="280" class="outline" fill="#F0F8FF"/>
+        <circle cx="75" cy="140" r="9" class="indicator-circle"/><text x="75" y="140" class="indicator-text">1</text>
+
+        <!-- 4. Radiators (one bank visible) -->
+        <rect x="150" y="20" width="30" height="200" class="outline" class="fill-light-gray"/>
+        <!-- Connection pipes -->
+        <line x1="150" y1="20" x2="180" y2="20" class="outline"/>
+        <line x1="150" y1="220" x2="180" y2="220" class="outline"/>
+        <text x="185" y="120" class="label" transform="rotate(-90 185 120)">RADIATOR</text>
+        <circle cx="185" cy="140" r="9" class="indicator-circle"/><text x="185" y="140" class="indicator-text">4</text>
+
+        <!-- 2. Conservator Tank -->
+        <rect x="45" y="-120" width="60" height="40" rx="10" ry="10" class="outline" class="fill-light-blue"/>
+        <circle cx="75" cy="-155" r="9" class="indicator-circle"/><text x="75" y="-155" class="indicator-text">2</text>
+        <!-- Pipe from main tank to conservator -->
+        <rect x="70" y="-80" width="10" height="80" class="outline" class="fill-light-blue"/>
+
+        <!-- 3. Buchholz Relay -->
+        <circle cx="75" cy="-80" r="15" class="outline" class="fill-dark-gray"/>
+        <circle cx="75" cy="-35" r="9" class="indicator-circle"/><text x="75" y="-35" class="indicator-text">3</text>
+
+        <!-- 5. Silica Gel Breather (from conservator) -->
+        <rect x="95" y="-60" width="20" height="40" class="outline" fill="#B0E0E6"/>
+        <circle cx="105" cy="-20" r="10" class="outline" class="fill-light-blue"/> <!-- oil cup -->
+        <line x1="105" y1="-80" x2="105" y2="-60" class="outline"/>
+        <line x1="105" y1="-80" x2="75" y2="-80" class="outline"/>
+        <circle cx="105" cy="-115" r="9" class="indicator-circle"/><text x="105" y="-115" class="indicator-text">5</text>
+
+        <!-- 6. HV Bushings (one visible) -->
+        <g transform="translate(65, -10)">
+            <rect x="0" y="0" width="20" height="60" rx="5" ry="5" class="outline" class="fill-white"/>
+            <circle cx="10" cy="0" r="10" class="outline" class="fill-white"/>
+            <path d="M10 0 L10 -20" class="outline"/>
+            <circle cx="10" cy="-55" r="9" class="indicator-circle"/><text x="10" y="-55" class="indicator-text">6</text>
+        </g>
+
+        <!-- 7. LV Cable Box -->
+        <rect x="70" y="220" width="80" height="60" rx="5" ry="5" class="outline" class="fill-light-gray"/>
+        <line x1="100" y1="250" x2="100" y2="280" class="outline"/>
+        <circle cx="100" cy="270" r="9" class="indicator-circle"/><text x="100" y="270" class="indicator-text">7</text>
+
+        <!-- 8. Temperature Indicator -->
+        <circle cx="20" cy="60" r="12" class="outline" class="fill-white"/>
+        <text x="20" y="60" class="indicator-text">T</text>
+        <circle cx="20" cy="100" r="9" class="indicator-circle"/><text x="20" y="100" class="indicator-text">8</text>
+
+        <!-- 9. Earthing Terminals -->
+        <circle cx="20" cy="260" r="8" class="outline" class="fill-gold"/>
+        <line x1="20" y1="268" x2="20" y2="280" class="outline"/>
+        <line x1="10" y1="280" x2="30" y2="280" class="outline"/>
+        <line x1="12" y1="285" x2="28" y2="285" class="outline"/>
+        <circle cx="20" cy="315" r="9" class="indicator-circle"/><text x="20" y="315" class="indicator-text">9</text>
+
+        <!-- 10. Oil Level Indicator (on conservator) -->
+        <rect x="50" y="-110" width="10" height="20" class="outline" class="fill-green"/>
+        <circle cx="55" cy="-90" r="9" class="indicator-circle"/><text x="55" y="-90" class="indicator-text">10</text>
+
+        <!-- 11. Pressure Relief Device (on main tank top) -->
+        <rect x="30" y="-10" width="20" height="20" rx="5" ry="5" class="outline" class="fill-dark-gray"/>
+        <path d="M40 -10 L40 -20 M35 -15 L45 -15" class="outline"/>
+        <text x="40" y="-30" class="label" text-anchor="middle">PRD</text>
+        <circle cx="40" cy="-45" r="9" class="indicator-circle"/><text x="40" y="-45" class="indicator-text">11</text>
+
+        <!-- 12. Oil Drain Valve -->
+        <rect x="10" y="270" width="10" height="10" rx="3" ry="3" class="outline" class="fill-dark-gray"/>
+        <circle cx="15" cy="300" r="9" class="indicator-circle"/><text x="15" y="300" class="indicator-text">12</text>
+
+        <!-- 13. Lifting Lugs -->
+        <polygon points="10,-10 0,-20 20,-20 10,-10" class="outline" class="fill-light-gray"/>
+        <circle cx="10" cy="-5" r="9" class="indicator-circle"/><text x="10" y="-5" class="indicator-text">13</text>
+
+        <!-- 14. Wheels -->
+        <circle cx="50" cy="285" r="15" class="outline" fill="#555"/>
+        <circle cx="100" cy="285" r="15" class="outline" fill="#555"/>
+        <line x1="35" y1="285" x2="115" y2="285" class="outline"/>
+        <circle cx="75" cy="330" r="9" class="indicator-circle"/><text x="75" y="330" class="indicator-text">14</text>
+    </g>
+
+    <!-- Plan View -->
+    <g transform="translate(80, 500)">
+        <text x="140" y="-20" class="view-title" text-anchor="middle">Plan View</text>
+
+        <!-- 1. Main Transformer Tank -->
+        <rect x="0" y="0" width="280" height="150" class="outline" fill="#F0F8FF"/>
+        <circle cx="140" cy="75" r="9" class="indicator-circle"/><text x="140" y="75" class="indicator-text">1</text>
+
+        <!-- 4. Radiators (2 banks visible on each side from top, total 4) -->
+        <rect x="-40" y="10" width="30" height="130" class="outline" class="fill-light-gray"/>
+        <rect x="290" y="10" width="30" height="130" class="outline" class="fill-light-gray"/>
+        <circle cx="-5" cy="75" r="9" class="indicator-circle"/><text x="-5" y="75" class="indicator-text">4</text>
+
+        <!-- 2. Conservator Tank -->
+        <rect x="90" y="-100" width="100" height="40" rx="10" ry="10" class="outline" class="fill-light-blue"/>
+        <circle cx="140" cy="-115" r="9" class="indicator-circle"/><text x="140" y="-115" class="indicator-text">2</text>
+        <line x1="140" y1="-60" x2="140" y2="0" class="outline"/>
+
+        <!-- 3. Buchholz Relay (pipe line indicates placement) -->
+        <circle cx="140" cy="-30" r="15" class="outline" class="fill-dark-gray"/>
+        <circle cx="140" cy="-45" r="9" class="indicator-circle"/><text x="140" y="-45" class="indicator-text">3</text>
+
+        <!-- 5. Silica Gel Breather -->
+        <rect x="180" y="-120" width="20" height="20" class="outline" fill="#B0E0E6"/>
+        <line x1="190" y1="-100" x2="190" y2="-60" class="outline"/>
+        <line x1="190" y1="-60" x2="140" y2="-60" class="outline"/>
+        <circle cx="190" cy="-135" r="9" class="indicator-circle"/><text x="190" y="-135" class="indicator-text">5</text>
+
+        <!-- 6. HV Bushings (3 units) -->
+        <circle cx="40" cy="-10" r="15" class="outline" class="fill-white"/>
+        <circle cx="140" cy="-10" r="15" class="outline" class="fill-white"/>
+        <circle cx="240" cy="-10" r="15" class="outline" class="fill-white"/>
+        <circle cx="140" cy="-15" r="9" class="indicator-circle"/><text x="140" y="-15" class="indicator-text">6</text>
+        <text x="40" y="-30" class="label" text-anchor="middle">A</text>
+        <text x="140" y="-30" class="label" text-anchor="middle">B</text>
+        <text x="240" y="-30" class="label" text-anchor="middle">C</text>
+
+        <!-- 7. LV Cable Box -->
+        <rect x="180" y="150" width="80" height="40" rx="5" ry="5" class="outline" class="fill-light-gray"/>
+        <circle cx="220" cy="170" r="9" class="indicator-circle"/><text x="220" y="170" class="indicator-text">7</text>
+
+        <!-- 11. Pressure Relief Device -->
+        <rect x="250" y="10" width="20" height="20" rx="5" ry="5" class="outline" class="fill-dark-gray"/>
+        <circle cx="260" cy="20" r="9" class="indicator-circle"/><text x="260" y="20" class="indicator-text">11</text>
+
+        <!-- 13. Lifting Lugs -->
+        <rect x="10" y="10" width="10" height="10" rx="2" ry="2" class="outline" class="fill-light-gray"/>
+        <rect x="260" y="10" width="10" height="10" rx="2" ry="2" class="outline" class="fill-light-gray"/>
+        <rect x="10" y="130" width="10" height="10" rx="2" ry="2" class="outline" class="fill-light-gray"/>
+        <rect x="260" y="130" width="10" height="10" rx="2" ry="2" class="outline" class="fill-light-gray"/>
+        <circle cx="140" cy="10" r="9" class="indicator-circle"/><text x="140" y="10" class="indicator-text">13</text>
+    </g>
+
+    <!-- BILL OF MATERIALS / LEGEND -->
+    <g transform="translate(500, 500)">
+        <text x="0" y="0" class="bom-title">BILL OF MATERIALS / LEGEND</text>
+        <text x="0" y="30" class="bom-item">① TRANSFORMER MAIN TANK</text>
+        <text x="0" y="50" class="bom-item">② CONSERVATOR TANK</text>
+        <text x="0" y="70" class="bom-item">③ BUCHHOLZ RELAY</text>
+        <text x="0" y="90" class="bom-item">④ COLD ROLLED STAINLESS STEEL RADIATORS (4 banks)</text>
+        <text x="0" y="110" class="bom-item">⑤ SILICA GEL BREATHER (1 unit)</text>
+        <text x="0" y="130" class="bom-item">⑥ HIGH VOLTAGE BUSHINGS (3 units, 33kV)</text>
+        <text x="0" y="150" class="bom-item">⑦ LOW VOLTAGE CABLE BOX (0.433kV)</text>
+        <text x="0" y="170" class="bom-item">⑧ TEMPERATURE INDICATOR (Oil / Winding)</text>
+        <text x="0" y="190" class="bom-item">⑨ EARTHING TERMINALS (2 units)</text>
+        <text x="0" y="210" class="bom-item">⑩ OIL LEVEL INDICATOR</text>
+        <text x="0" y="230" class="bom-item">⑪ PRESSURE RELIEF DEVICE</text>
+        <text x="0" y="250" class="bom-item">⑫ OIL DRAIN VALVE</text>
+        <text x="0" y="270" class="bom-item">⑬ LIFTING LUGS (4 units)</text>
+        <text x="0" y="290" class="bom-item">⑭ WHEELS (4 units, for mobility)</text>
+        
+        <text x="0" y="320" class="spec-title">Transformer Specifications:</text>
+        <text x="0" y="340" class="spec-item">- Rated Capacity: 630 kVA</text>
+        <text x="0" y="360" class="spec-item">- HV: 33kV Delta-connected</text>
+        <text x="0" y="380" class="spec-item">- LV: 0.433kV Star-connected</text>
+        <text x="0" y="400" class="spec-item">- Vector Group: Dyn1</text>
+        <text x="0" y="420" class="spec-item">- Cooling: ONAN (Oil Natural Air Natural)</text>
+    </g>
+
+</svg>
+```
